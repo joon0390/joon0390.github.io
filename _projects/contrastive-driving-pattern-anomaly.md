@@ -1,11 +1,11 @@
 ---
 title: "대조학습 방법을 이용한 주행 패턴 분석 기법 연구"
 excerpt: "스마트폰 센서 기반 주행 시계열에 시간 일관성 대조학습을 적용해 변화점을 탐지하고, 소량의 레이블만으로도 패턴 분류를 수행한 연구."
-date: 2023-06-01
+date: 2024-02-01
 collection: projects
 layout: single
 order: 5
-period: "2022.09–2023.06"
+period: "2024.02"
 header:
   teaser: /assets/img/projects/contrastive-driving-pattern-anomaly/overview_classification_process.png
 teaser_alt: "대조학습 기반 주행 패턴 분류 과정"
@@ -169,10 +169,10 @@ tags:
 ## 프로젝트 요약
 
 - 개요: 스마트폰 센서 기반 주행 시계열에서 시간 일관성 대조학습으로 변화점 탐지와 소량 레이블 분류를 수행한 연구
-- 기간: 2023.11, 한국ITS학회논문지 2024년 2월 게재
+- 기간: 2024.02, 한국ITS학회논문지 23(1) 게재
 - 데이터: Ferreira et al. 공개 스마트폰 주행 데이터셋, 대조학습 913개 세그먼트, 분류 학습 58개/검증 61개 세그먼트
 - 기술 스택: Contrastive Learning, InfoNCE, STFT, Lightweight CNN, SVC, Change Point Detection
-- 성과(성능): 변화점 탐지 precision 0.92(RegNet), 분류 precision/recall 1.0(SqueezeNet), Best Paper Award 수상
+- 성과(성능): 변화점 탐지 precision 0.92(RegNet), 분류 precision/recall 1.0(SqueezeNet), 2023 한국ITS학회 추계학술대회 우수논문상
 
 ## 문제 정의
 
@@ -271,7 +271,7 @@ tags:
 
 ## 관련 발표 및 수상
 
-- `Anomaly Detection in Driving Patterns Using Contrastive Learning` - Best Paper Award, 2023 ITS Korea Fall Conference, `Aug. 2024`
+- `Anomaly Detection in Driving Patterns Using Contrastive Learning` - Excellent Paper Award, 2023 ITS Korea Fall Conference, `2023`
 - `Road Surface Detection System using Smartphone Accelerometer Sensors` - Bronze Prize at Fall 2023 Vertically Integrated Projects Presentation, `Dec. 2023`
 
 ## 논문 정보

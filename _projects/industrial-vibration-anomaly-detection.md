@@ -1,11 +1,11 @@
 ---
 title: "Edge AI 기반 산업용 회전 장비 이상 진동 탐지"
 excerpt: "Machine Fault Simulator에서 수집한 진동 데이터를 Edge Impulse로 학습하고, Arduino Nano 33 BLE Sense에 배포해 실시간 이상 감지와 알림 구조를 구현한 프로젝트."
-date: 2023-02-01
+date: 2024-05-01
 collection: projects
 layout: single
 order: 2
-period: "2023.06-2023.12"
+period: "2024.05"
 tags:
   - Edge AI
   - TinyML
@@ -17,7 +17,7 @@ tags:
 ## 프로젝트 요약
 
 - 개요: 산업용 회전 장비의 진동 데이터를 이용해 이상 상태를 감지하고, 학습된 모델을 마이크로컨트롤러에 배포한 Edge AI 프로젝트
-- 기간: 2023.06-2023.12
+- 기간: 2024.05
 - 데이터: Machine Fault Simulator에서 수집한 정상/이상 진동 신호
 - 기술 스택: Arduino Nano 33 BLE Sense, Edge Impulse, Arduino IDE, Bluetooth, TinyML, Time Series Classification
 - 성과(성능): 진동 데이터 수집, 모델 학습, Arduino Library export, 디바이스 업로드, 실시간 모니터링까지 이어지는 온디바이스 이상 감지 흐름 구현

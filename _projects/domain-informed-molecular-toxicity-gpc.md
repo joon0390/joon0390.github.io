@@ -21,10 +21,10 @@ tags:
 ## 프로젝트 요약
 
 - 개요: SMILES 기반 분자 구조와 화학 도메인 특징을 합성 커널로 결합해 독성 확률과 불확실성을 함께 예측한 연구
-- 기간: 2026.04-
+- 기간: 2025.10-2026.06
 - 데이터: SMILES, Morgan fingerprint, RDKit descriptor, PCA 기반 연속 특징, 독성 라벨
 - 기술 스택: RDKit, Gaussian Process Classifier, Tanimoto/RBF/Matern Kernel, Composite Kernel, Calibration Analysis
-- 성과(성능): Hybrid GP 기준 `F1 0.803`, `AUC 0.877`, `Brier 0.147`로 비교 모델 대비 가장 균형 잡힌 성능 달성
+- 성과(성능): scaffold 분할 테스트 837개에서 `AUC 0.8878`, `F1 0.8022`, `Brier 0.1350`, 비교 모델 중 Accuracy·F1 최고
 
 ## 문제 정의
 
@@ -54,26 +54,27 @@ tags:
 
 <figure class="project-figure project-figure--medium">
   <img src="/assets/img/projects/domain-informed-molecular-toxicity-gpc/kernels.png" alt="분자 독성 예측 합성 커널 조합별 F1, Brier, AUC 비교">
-  <figcaption>커널 조합을 비교한 결과, Tanimoto + RBF + Matern 조합이 F1, AUC, Brier score의 균형에서 가장 좋은 결과를 보였습니다.</figcaption>
+  <figcaption>커널 조합별 F1과 Brier score 비교. 연구 중간 단계의 실험 결과라 최종 논문 값과 소수점 셋째 자리에서 차이가 있지만, Tanimoto + RBF + Matern 조합이 F1과 Brier 모두 가장 좋다는 결론은 같습니다.</figcaption>
 </figure>
 
 ## 성과(성능)
 
-- 제안한 Hybrid GP는 `F1 0.803`, `AUC 0.877`, `Brier 0.147`을 기록했습니다.
-- 단일 Tanimoto kernel 기반 GP는 `F1 0.763`, `AUC 0.863`, `Brier 0.165` 수준이었고, RBF 단일 커널은 `F1 0.709`, `AUC 0.798`, `Brier 0.231`로 상대적으로 낮았습니다.
-- LDA, QDA, Naive Bayes 같은 전통적 분류기와 비교해도 Hybrid GP가 F1 기준 가장 높은 성능을 보였습니다.
-- 성능 개선의 핵심은 fingerprint 구조 유사도와 descriptor 기반 연속 특징을 하나의 확률적 커널 모델 안에서 함께 다룬 점입니다.
+scaffold 분할로 학습에 없던 뼈대의 분자만 모은 테스트 세트(837개)에서 평가했습니다.
 
-<div class="project-figure-grid">
-  <figure class="project-figure">
-    <img src="/assets/img/projects/domain-informed-molecular-toxicity-gpc/AUC.png" alt="커널 조합별 AUC 비교">
-    <figcaption>독성 분류의 ranking 성능은 Tanimoto 기반 조합에서 전반적으로 높게 나타났고, 세 커널을 모두 결합한 모델이 가장 높은 AUC를 기록했습니다.</figcaption>
-  </figure>
-  <figure class="project-figure">
-    <img src="/assets/img/projects/domain-informed-molecular-toxicity-gpc/f1_model.png" alt="모델별 F1 성능 비교">
-    <figcaption>Hybrid GP는 전통적 분류기와 단일 커널 GP를 모두 넘어서며, 독성/비독성 분류 균형을 가장 잘 맞췄습니다.</figcaption>
-  </figure>
-</div>
+| 모델 | AUC | Accuracy | F1 | Brier ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| **합성 커널 GP (제안)** | 0.8878 | **0.8292** | **0.8022** | 0.1350 |
+| GP (Tanimoto) | **0.8882** | 0.8184 | 0.7829 | 0.1413 |
+| GP (RBF) | 0.8443 | 0.7766 | 0.7581 | 0.2142 |
+| LDA | 0.8857 | 0.8053 | 0.7847 | **0.1348** |
+| QDA | 0.8579 | 0.8065 | 0.7737 | 0.2208 |
+| Naive Bayes | 0.8302 | 0.7790 | 0.7455 | 0.2062 |
+
+- 제안한 합성 커널 GP는 `AUC 0.8878`, `F1 0.8022`, `Brier 0.1350`을 기록했고, Accuracy와 F1은 비교 모델 중 가장 높았습니다.
+- AUC는 Tanimoto 단일 커널 GP(`0.8882`)가 근소하게 높았습니다. 순위를 매기는 데는 구조 정보만으로 충분했고, descriptor 커널은 결정 경계 근처의 분자를 가르는 데 기여해 F1을 `0.7829`에서 `0.8022`로 끌어올렸습니다.
+- Brier는 LDA(`0.1348`)가 가장 낮았지만 제안 모델(`0.1350`)과 사실상 같은 수준입니다.
+- 같은 T3DB 데이터를 쓴 MolToxPred(층화 5-fold, `AUC 0.8776`, `F1 0.7643`)보다, 더 엄격한 scaffold 분할에서도 AUC와 F1이 모두 높았습니다.
+- 결정 임계값 0.488은 테스트 세트에서 F1이 최대가 되도록 정한 값이라, Accuracy와 F1은 그만큼 낙관적일 수 있습니다. AUC와 Brier는 임계값과 무관합니다.
 
 ## 느낀점
 

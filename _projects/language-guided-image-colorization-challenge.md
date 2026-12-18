@@ -21,6 +21,7 @@ tags:
 
 - 개요: 자연어 지시문을 기반으로 흑백 이미지를 의미에 맞게 채색하는 vision-language 생성 AI 프로젝트
 - 기간: 2025.07
+- 역할: 팀장. L-CAD 색채화, 초해상화, 후보정을 결합하는 방향을 이끌고 실험 조율, 역할 분담, 최종 발표를 맡음
 - 데이터: 512x512 흑백 이미지, 자연어 색채 지시문, 생성 결과 및 평가용 컬러 이미지
 - 기술 스택: L-CAD, Stable Diffusion fine-tuning, CATANet, CLIP/HSV Score, image post-processing
 - 성과(성능): Public score 0.686에서 0.703으로 개선, 2025 인하 인공지능 챌린지 최우수상

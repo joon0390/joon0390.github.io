@@ -1,11 +1,11 @@
 ---
 title: "LG Aimers 6기: 난임 환자 임신 성공 확률 예측"
 excerpt: "난임 환자 시술 데이터를 기반으로 임신 성공 확률을 예측하고, 확률 calibration과 분류 성능을 함께 요구하는 복합 지표에 맞춰 CatBoost와 LightGBM 기반 파이프라인을 설계한 의료 AI 프로젝트."
-date: 2025-07-31
+date: 2025-04-30
 collection: projects
 layout: single
 order: 9
-period: "2025.04-2025.07"
+period: "2025.04"
 header:
   teaser: /assets/img/projects/lg-aimers-infertility-pregnancy-prediction/title.png
 teaser_alt: "LG Aimers 난임 환자 임신 성공 확률 예측 프로젝트"
@@ -19,10 +19,10 @@ tags:
 ## 프로젝트 요약
 
 - 개요: 난임 환자 시술 데이터를 기반으로 임신 성공 확률을 예측하는 의료 도메인 머신러닝 프로젝트
-- 기간: 2025.04-2025.07
+- 기간: 2025.04
 - 데이터: 난임 환자 시술 이력, 환자 특성, 시술 관련 변수, 임신 성공 여부
 - 기술 스택: Python, pandas, scikit-learn, CatBoost, LightGBM, feature engineering, class weight, cross-validation
-- 성과(성능): 전국 7위, CatBoost 예측 후 LightGBM residual learning을 결합한 확률 예측 파이프라인 구성
+- 성과(성능): 본선 7위, CatBoost 예측 후 LightGBM residual learning을 결합한 확률 예측 파이프라인 구성
 
 ## 문제 정의
 
@@ -66,7 +66,7 @@ EDA에서는 다음 질문을 중심으로 데이터를 확인했습니다.
 
 ## 성과(성능)
 
-- 최종 전국 7위를 달성했습니다.
+- 오프라인 본선에서 최종 7위를 달성했습니다.
 - 난임 시술 데이터의 결측/범주형 변수 처리 흐름 구성
 - 의료 도메인 변수의 누수 가능성 점검
 - class weight를 활용해 극심한 클래스 불균형에 대응
