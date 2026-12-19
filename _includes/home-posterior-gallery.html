@@ -8,7 +8,7 @@
 
     <div class="home-gallery__grid">
       {% for item in gallery_items %}
-        <a class="home-gallery__item{% if forloop.first %} home-gallery__item--featured{% endif %}" href="{{ item.url | relative_url }}">
+        <a class="home-gallery__item" href="{{ item.url | relative_url }}">
           <img src="{{ item.image | relative_url }}" alt="{{ item.alt | default: item.title }}" loading="lazy">
           <div class="home-gallery__overlay">
             {% if item.label %}
