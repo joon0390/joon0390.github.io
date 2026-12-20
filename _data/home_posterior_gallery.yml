@@ -74,3 +74,10 @@
   alt: "DiT : Scalable Diffusion Models with Transformers"
   label: "Diffusion"
   description: "DiT (Diffusion Transformer)를 공부하며 통계학적인 관점에서 핵심 개념을 정리한 글입니다."
+
+- title: "Diffusion Model을 베이지안 관점에서 읽기"
+  url: "/diffusion-bayesian/"
+  image: "/assets/img/diffusion-bayes/tweedie_thumb.png"
+  alt: "Tweedie posterior mean curves at several noise levels"
+  label: "Empirical Bayes"
+  description: "Denoiser가 사실은 사후평균을 추정한다는 Tweedie 공식을 중심으로, diffusion model을 ELBO, 켤레 사후분포, 베이즈 정리로 다시 읽은 글입니다."
