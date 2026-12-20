@@ -1,6 +1,6 @@
 ---
 layout: single  
-title: "World Model 간단 소개"  
+title: "World Model이 뭐지?"  
 date: 2026-06-21 
 permalink: /world-model/  
 categories:  
@@ -17,8 +17,7 @@ toc: true
 toc_sticky: true  
 comments: true
 ---
-
-> 이 포스팅은 최근 많이 언급되는 World Model이 무엇인지, 어떤 갈래로 연구되고 있는지를  
+> 이 포스팅은 최근 많이 언급되는 World Model이 무엇인지, 어떤 갈래로 연구되고 있는지를
 > 상태공간모형(state space model)의 관점에서 간단히 정리한 글입니다.
 
 ---
@@ -57,7 +56,7 @@ $$
        alt="World model as a state space model"
        style="width:86%; max-width:900px; display:block; margin: 0 auto;">
 
-  <figcaption style="font-size:0.9rem; color:#666; margin-top:0.4rem;">World model의 그래프 구조. 잠재 상태 $s_t$가 행동 $a_t$에 따라 전이되고, 각 시점에서 관측 $o_t$와 보상 $r_t$를 생성합니다.</figcaption>
+<figcaption style="font-size:0.9rem; color:#666; margin-top:0.4rem;">World model의 그래프 구조. 잠재 상태 $s_t$가 행동 $a_t$에 따라 전이되고, 각 시점에서 관측 $o_t$와 보상 $r_t$를 생성합니다.</figcaption>
 </figure>
 
 $$
@@ -131,11 +130,11 @@ LeCun(2022)은 픽셀 단위로 미래를 생성하는 것은 낭비라고 주�
 
 ## 4.4 정리
 
-| 갈래 | 예측 대상 | 주된 용도 | 대표 예 |
-|---|---|---|---|
-| 잠재 동역학 + RL | 잠재 상태, 보상, 가치 | 정책 학습, 계획 | PlaNet, Dreamer, MuZero |
-| 표현 공간 예측 | 미래의 embedding | 표현 학습, 계획 | V-JEPA, V-JEPA 2 |
-| 생성형 비디오 | 미래의 픽셀(영상) | 시뮬레이션, 데이터 생성, 상호작용 환경 | Sora, Genie, GameNGen, Cosmos |
+| 갈래             | 예측 대상             | 주된 용도                              | 대표 예                       |
+| ---------------- | --------------------- | -------------------------------------- | ----------------------------- |
+| 잠재 동역학 + RL | 잠재 상태, 보상, 가치 | 정책 학습, 계획                        | PlaNet, Dreamer, MuZero       |
+| 표현 공간 예측   | 미래의 embedding      | 표현 학습, 계획                        | V-JEPA, V-JEPA 2              |
+| 생성형 비디오    | 미래의 픽셀(영상)     | 시뮬레이션, 데이터 생성, 상호작용 환경 | Sora, Genie, GameNGen, Cosmos |
 
 갈래를 나누는 가장 큰 질문은 **"픽셀까지 다 예측해야 하는가?"**입니다. 4.1과 4.2는 "결정에 필요한 것만 예측하면 된다"는 쪽이고, 4.3은 "다 예측할 수 있다면 범용 시뮬레이터가 된다"는 쪽입니다.
 
@@ -152,7 +151,7 @@ World Model은 보통 **한 step 예측 오차**를 줄이도록 학습합니다
        alt="Compounding error in world model rollouts"
        style="width:96%; max-width:1050px; display:block; margin: 0 auto;">
 
-  <figcaption style="font-size:0.9rem; color:#666; margin-top:0.4rem;">진자 운동에서 파라미터가 조금씩 틀린 모델 5개의 rollout. 한 step 오차는 작게 유지되지만, 여러 step 오차는 시간에 따라 천 배 가까이 커집니다.</figcaption>
+<figcaption style="font-size:0.9rem; color:#666; margin-top:0.4rem;">진자 운동에서 파라미터가 조금씩 틀린 모델 5개의 rollout. 한 step 오차는 작게 유지되지만, 여러 step 오차는 시간에 따라 천 배 가까이 커집니다.</figcaption>
 </figure>
 
 위 예시에서 각 모델은 중력과 마찰 계수를 조금씩 틀리게 알고 있습니다. 한 step 예측 오차는 내내 작지만, 예측을 이어 붙이면 궤적이 점점 벌어집니다. 통계학에서 AR 모형의 다단계 예측 구간이 시차가 늘수록 넓어지는 것과 같은 현상입니다.
@@ -177,7 +176,7 @@ World Model은 보통 **한 step 예측 오차**를 줄이도록 학습합니다
 
 ---
 
-# 6. 개인 정리 (Insight)
+# 6. 정리
 
 ## 1. World Model은 새로운 이름의 상태공간모형입니다
 

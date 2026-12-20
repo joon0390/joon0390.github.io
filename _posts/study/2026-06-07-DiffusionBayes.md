@@ -1,6 +1,6 @@
 ---
 layout: single  
-title: "Diffusion Model을 베이지안 관점에서 읽기"  
+title: "Diffusion Model from Bayesian View"  
 date: 2026-06-07 
 permalink: /diffusion-bayesian/  
 categories:  
@@ -17,8 +17,7 @@ toc: true
 toc_sticky: true  
 comments: true
 ---
-
-> 이 포스팅은 Diffusion model을 베이지안 통계의 언어(잠재변수 모형, 켤레 사후분포, 경험적 베이즈, 베이즈 정리)로  
+> 이 포스팅은 Diffusion model을 베이지안 통계의 언어(잠재변수 모형, 켤레 사후분포, 경험적 베이즈, 베이즈 정리)로
 > 다시 읽어보며 정리한 글입니다.
 
 ---
@@ -66,12 +65,12 @@ $$
 
 VAE와 비교하면 diffusion model의 특징이 분명해집니다.
 
-| | VAE | Diffusion model |
-|---|---|---|
+|                    | VAE                         | Diffusion model                        |
+| ------------------ | --------------------------- | -------------------------------------- |
 | 변분분포 (encoder) | 학습함 $q_\phi(z \mid x)$ | **고정** $q(x_{1:T} \mid x_0)$ |
-| 잠재변수 차원 | 보통 데이터보다 작음 | 데이터와 같음 |
-| 잠재변수 층 수 | 보통 1개 | $T$개 (수백~수천) |
-| 학습하는 것 | encoder와 decoder | decoder(역방향)만 |
+| 잠재변수 차원      | 보통 데이터보다 작음        | 데이터와 같음                          |
+| 잠재변수 층 수     | 보통 1개                    | $T$개 (수백~수천)                    |
+| 학습하는 것        | encoder와 decoder           | decoder(역방향)만                      |
 
 변분추론에서 가장 어려운 부분은 좋은 변분분포를 찾는 것인데, diffusion model은 이 부분을 **"Gaussian noise를 조금씩 더한다"는 단순한 분포로 고정**해 버립니다. 그 대신 그 분포를 거꾸로 되돌리는 역방향 모형만 학습합니다.
 
@@ -199,7 +198,7 @@ $$
        alt="Tweedie posterior mean shrinkage"
        style="width:96%; max-width:1050px; display:block; margin: 0 auto;">
 
-  <figcaption style="font-size:0.9rem; color:#666; margin-top:0.4rem;">왼쪽: 노이즈 수준별 주변분포. 오른쪽: Tweedie 공식으로 계산한 사후평균. 노이즈가 클수록 사후평균은 데이터의 고밀도 영역(±2) 쪽으로 강하게 끌려갑니다.</figcaption>
+<figcaption style="font-size:0.9rem; color:#666; margin-top:0.4rem;">왼쪽: 노이즈 수준별 주변분포. 오른쪽: Tweedie 공식으로 계산한 사후평균. 노이즈가 클수록 사후평균은 데이터의 고밀도 영역(±2) 쪽으로 강하게 끌려갑니다.</figcaption>
 </figure>
 
 노이즈가 작을 때($\bar\alpha_t = 0.99$)는 사후평균이 거의 $x_t$ 그대로이지만, 노이즈가 커질수록 사후평균은 **데이터가 많은 곳(±2)으로 수축(shrinkage)**됩니다. 제임스-스타인 추정량이나 계층 모형에서 보던 shrinkage가 denoising의 본질이라는 것을 보여줍니다.
@@ -260,7 +259,7 @@ $$
        alt="Guidance as tempered posterior"
        style="width:82%; max-width:860px; display:block; margin: 0 auto;">
 
-  <figcaption style="font-size:0.9rem; color:#666; margin-top:0.4rem;">$\gamma$를 키울수록 분포는 likelihood가 높은 쪽 봉우리로 몰리고 나머지 봉우리는 사라집니다. 조건에 더 충실해지는 대신 다양성을 잃습니다.</figcaption>
+<figcaption style="font-size:0.9rem; color:#666; margin-top:0.4rem;">$\gamma$를 키울수록 분포는 likelihood가 높은 쪽 봉우리로 몰리고 나머지 봉우리는 사라집니다. 조건에 더 충실해지는 대신 다양성을 잃습니다.</figcaption>
 </figure>
 
 $\gamma = 1$이면 정확한 사후분포입니다. 실제로는 $\gamma > 1$(guidance scale을 크게)을 써야 이미지가 조건에 잘 맞고 선명해지는데, 이는 **사후분포를 일부러 날카롭게 만드는 것**입니다. 그 대가로 그림처럼 다양성이 줄어듭니다. likelihood에 거듭제곱을 거는 것은 [Gibbs posterior](/gibbs-posteriors/)나 power posterior에서 보던 tempering과 같은 아이디어입니다.
@@ -302,16 +301,16 @@ $$
 
 # 10. 한눈에 정리
 
-| Diffusion model의 구성 요소 | 베이지안 통계의 개념 |
-|---|---|
-| forward process $q(x_{1:T} \mid x_0)$ | 고정된 변분분포 |
-| 학습 목적함수 | ELBO (노이즈 수준별 가중 회귀) |
-| $q(x_{t-1} \mid x_t, x_0)$ | Gaussian 켤레 사후분포 (정밀도의 합) |
-| denoiser $\hat x_\theta$, $\epsilon_\theta$ | 사후평균 = Tweedie 공식 = 경험적 베이즈 |
-| 역방향 분산 $\sigma_t^2$ | plug-in이 놓친 사후분산 |
-| guidance | 베이즈 정리 (score의 합), tempered posterior |
-| 역문제 (DPS) | diffusion model을 사전분포로 쓰는 사후 샘플링 |
-| $\theta$ | 점추정 (베이지안이 아닌 부분) |
+| Diffusion model의 구성 요소                     | 베이지안 통계의 개념                          |
+| ----------------------------------------------- | --------------------------------------------- |
+| forward process $q(x_{1:T} \mid x_0)$         | 고정된 변분분포                               |
+| 학습 목적함수                                   | ELBO (노이즈 수준별 가중 회귀)                |
+| $q(x_{t-1} \mid x_t, x_0)$                    | Gaussian 켤레 사후분포 (정밀도의 합)          |
+| denoiser $\hat x_\theta$, $\epsilon_\theta$ | 사후평균 = Tweedie 공식 = 경험적 베이즈       |
+| 역방향 분산 $\sigma_t^2$                      | plug-in이 놓친 사후분산                       |
+| guidance                                        | 베이즈 정리 (score의 합), tempered posterior  |
+| 역문제 (DPS)                                    | diffusion model을 사전분포로 쓰는 사후 샘플링 |
+| $\theta$                                      | 점추정 (베이지안이 아닌 부분)                 |
 
 ---
 
